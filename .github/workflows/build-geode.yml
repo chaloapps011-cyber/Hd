@@ -8,25 +8,24 @@ on:
       - main
       - "feature/**"
     paths:
-      - "HD7-MEGAMOD/**"
+      - "CMakeLists.txt"
+      - "mod.json"
+      - "src/**"
       - ".github/workflows/build-geode.yml"
   pull_request:
     paths:
-      - "HD7-MEGAMOD/**"
+      - "CMakeLists.txt"
+      - "mod.json"
+      - "src/**"
       - ".github/workflows/build-geode.yml"
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   build:
     name: Build .geode for Android ARM64
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: HD7-MEGAMOD
 
     steps:
       - name: Checkout repository
