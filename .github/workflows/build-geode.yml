@@ -1,0 +1,36 @@
+name: Build Geode Mod (Android ARM64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feature/**"
+    paths:
+      - "CMakeLists.txt"
+      - "mod.json"
+      - "src/**"
+      - ".github/workflows/build-geode.yml"
+  pull_request:
+    paths:
+      - "CMakeLists.txt"
+      - "mod.json"
+      - "src/**"
+      - ".github/workflows/build-geode.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build .geode for Android ARM64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and upload Geode package
+        uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          target: android64
+          upload: true
