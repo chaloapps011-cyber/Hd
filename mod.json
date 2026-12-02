@@ -1,5 +1,5 @@
 {
-  "geode": "v6.1.0",
+  "geode": "6.1.0",
   "gd": {
     "android": "2.2091"
   },
@@ -7,5 +7,5 @@
   "name": "HD7 MegaMod",
   "version": "1.0.0",
   "developer": "chaloapps011-cyber",
-  "description": "Minimal Geode mod foundation for Geometry Dash on Android ARM64."
+  "description": "HD7 MegaMod for Geometry Dash."
 }
