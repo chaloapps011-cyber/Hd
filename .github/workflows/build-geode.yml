@@ -1,18 +1,11 @@
 
-name: Build Geode Mod (Android ARM64)
+name: Build HD7 MegaMod (Geode Android ARM64)
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-      - "feature/**"
-    paths:
-      - "CMakeLists.txt"
-      - "mod.json"
-      - "src/**"
-      - ".github/workflows/build-geode.yml"
-  pull_request:
     paths:
       - "CMakeLists.txt"
       - "mod.json"
@@ -20,19 +13,34 @@ on:
       - ".github/workflows/build-geode.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Build .geode for Android ARM64
+    name: Compile Android ARM64
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build and upload Geode package
+      - name: Build Geode mod
         uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: android64
-          upload: true
+          upload: false
+
+      - name: Find .geode package
+        shell: bash
+        run: |
+          mkdir -p dist
+          find . -type f -name "*.geode" -not -path "./.git/*" -exec cp {} dist/ \;
+          test -n "$(find dist -name '*.geode' -print -quit)"
+
+      - name: Publish .geode file
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: hd7-build-${{ github.run_number }}
+          name: HD7 MegaMod Build ${{ github.run_number }}
+          files: dist/*.geode
+          make_latest: false
